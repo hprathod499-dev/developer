@@ -836,7 +836,7 @@ html.nb-anim .scatter .qc[data-a].is-in{opacity:1;translate:0 0;rotate:0deg;scal
 
 <nav class="nav" aria-label="Main">
   <a class="logo" href="#top" aria-label="Harshvardhan Rathod"><span class="bars eq"><i></i><i></i><i></i><i></i></span><span class="lname" id="lname" aria-hidden="true">Harshvardhan Rathod</span></a>
-  <div class="seg"><a href="#typing" class="on" id="segT">Typing</a><a href="#apps" id="segA">Apps</a><a href="#windows7" id="segW">Windows 7</a></div>
+  <div class="seg"><a href="#typing" class="on" id="segT">Typing</a><a href="#apps" id="segA">Apps</a></div>
   <div class="links"><a href="#about">About</a><a href="#contact">Contact</a></div>
   <a class="cta" href="https://apps.microsoft.com/search/publisher?name=Harshvardhan+Pankajbhai+Rathod&amp;hl=en-GB&amp;gl=IN" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6.5" height="6.5" fill="currentColor"/><rect x="8.5" y="1" width="6.5" height="6.5" fill="currentColor"/><rect x="1" y="8.5" width="6.5" height="6.5" fill="currentColor"/><rect x="8.5" y="8.5" width="6.5" height="6.5" fill="currentColor"/></svg><span class="cta-t">Get it free</span></a>
 </nav>
@@ -1228,8 +1228,8 @@ html.nb-anim .scatter .qc[data-a].is-in{opacity:1;translate:0 0;rotate:0deg;scal
   function storyScroll(){}
 
   /* nav segment follows section */
-  var segT=document.getElementById("segT"), segA=document.getElementById("segA"), segW=document.getElementById("segW"), apps=document.getElementById("apps"), w7=document.getElementById("windows7");
-  function segScroll(){ var h=innerHeight*0.5, w=!!w7&&w7.getBoundingClientRect().top<h, a=!w&&apps.getBoundingClientRect().top<h; if(segW) segW.classList.toggle("on",w); segA.classList.toggle("on",a); segT.classList.toggle("on",!a&&!w); }
+  var segT=document.getElementById("segT"), segA=document.getElementById("segA"), apps=document.getElementById("apps");
+  function segScroll(){ var a=apps.getBoundingClientRect().top<innerHeight*0.5; segA.classList.toggle("on",a); segT.classList.toggle("on",!a); }
 
   /* scattered cards parallax */
   var qcs=[].slice.call(document.querySelectorAll(".qc")), scat=document.getElementById("scatter"), wide=window.matchMedia("(min-width:901px)");
