@@ -18,6 +18,10 @@
   const cursor = document.createElement('div');
   cursor.className = 'build-pointer';
   cursor.setAttribute('aria-hidden', 'true');
+  const outline = document.createElement('canvas');
+  outline.className = 'build-outline';
+  outline.setAttribute('aria-hidden', 'true');
+  const pen = outline.getContext('2d');
   const skip = document.createElement('button');
   skip.type = 'button';
   skip.className = 'build-skip';
@@ -33,6 +37,7 @@
       el.classList.remove('build-pending','build-active');
       el.style.removeProperty('--build-mask');
     });
+    outline.remove();
     cursor.remove();
     skip.remove();
   }
@@ -54,6 +59,42 @@
   }
   function point(x,y) {
     cursor.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  }
+  async function tracePanel(rect, el) {
+    const density = Math.min(devicePixelRatio || 1, 2);
+    const width = rect.width + 8;
+    const height = rect.height + 8;
+    outline.width = Math.ceil(width*density);
+    outline.height = Math.ceil(height*density);
+    Object.assign(outline.style, {
+      left: (rect.left-4)+'px', top: (rect.top-4)+'px', width: width+'px',
+      height: height+'px', opacity: '1'
+    });
+    pen.scale(density,density);
+    pen.strokeStyle = getComputedStyle(el).getPropertyValue('--pink').trim() || 'currentColor';
+    pen.lineWidth = 1.5;
+    const w = rect.width, h = rect.height;
+    const corners = [[0,0],[w,0],[w,h],[0,h],[0,0]];
+    await animate(410,t => {
+      pen.clearRect(0,0,width,height);
+      pen.beginPath();
+      pen.moveTo(4,4);
+      let left = (w+h)*2*(1-(1-t)**2);
+      for (let i=1;i<corners.length;i++) {
+        const [x,y] = corners[i-1], [endX,endY] = corners[i];
+        const length = Math.hypot(endX-x,endY-y);
+        const f = Math.min(1,left/length);
+        const px = x+(endX-x)*f, py = y+(endY-y)*f;
+        pen.lineTo(px+4,py+4);
+        if (left <= length || i === 4) {
+          point(rect.left+px,rect.top+py);
+          break;
+        }
+        left -= length;
+      }
+      pen.stroke();
+    });
+    outline.style.opacity = '0';
   }
   async function build(el) {
     const box = el.getBoundingClientRect();
@@ -85,11 +126,19 @@
       }
     }
     const origin = cursor.getBoundingClientRect();
-    await animate(150,t => point(origin.left+(rect.left-origin.left)*t,
-      origin.top+(rect.top+8-origin.top)*t));
+    const travel = Math.hypot(rect.left-origin.left, rect.top-origin.top);
+    await animate(Math.min(330,140+travel*.18),t => {
+      const ease = t*t*(3-2*t);
+      const arc = Math.sin(Math.PI*t)*Math.min(38,travel*.1);
+      point(origin.left+(rect.left-origin.left)*ease,origin.top+(rect.top-origin.top)*ease-arc);
+    });
+    if (running && pen && el.matches('.hero .names,.card,.lang,#qfDesk,.fc,.qc,.fact,#contact .mail')) {
+      await tracePanel(rect,el);
+    }
     if (!running) return;
     el.classList.add('build-active');
     el.classList.remove('build-pending');
+    cursor.classList.toggle('is-typing',stops.length > 0);
     await animate(Math.max(240,Math.min(1450,stops.length*13)), t => {
       const r = stops[Math.floor(t*(stops.length-1))];
       const clamp = (v,max) => Math.max(0,Math.min(max,v));
@@ -99,8 +148,10 @@
       el.style.setProperty('--build-mask',
         'linear-gradient(#000 0 0) 0 0 / 100% '+above+'px no-repeat,'+
         'linear-gradient(#000 0 0) 0 '+above+'px / '+x+'px '+Math.max(0,bottom-above)+'px no-repeat');
+      if (r) cursor.style.setProperty('--caret-height',Math.max(12,Math.min(70,bottom-above))+'px');
       point(rect.left+x,rect.top+(above+bottom)/2);
     });
+    cursor.classList.remove('is-typing');
     el.classList.remove('build-active');
     el.style.removeProperty('--build-mask');
   }
@@ -108,7 +159,7 @@
     try {
       root.classList.add('self-building');
       parts.forEach(el => el.classList.add('build-pending'));
-      document.body.append(cursor,skip);
+      document.body.append(outline,cursor,skip);
       point(innerWidth*.5,70);
       for (const el of parts) {
         if (!running) break;

@@ -51,3 +51,13 @@ html.self-building { scroll-behavior:auto; }
   padding:.55rem .9rem; font:inherit; color:var(--tx); background:var(--bg);
   border:1px solid var(--line); cursor:pointer;
 }
+.build-outline {
+  position:fixed; z-index:9997; pointer-events:none; opacity:0;
+  transition:opacity .18s ease-out;
+}
+.build-pointer.is-typing::before {
+  inset:auto; left:0; top:0; width:2px; height:var(--caret-height,1em);
+  transform:translateY(-50%); clip-path:none; background:var(--pink);
+  box-shadow:0 0 6px var(--pink);
+}
+.build-pointer.is-typing::after { display:none; }
