@@ -831,7 +831,7 @@ html.nb-anim .scatter .qc[data-a].is-in{opacity:1;translate:0 0;rotate:0deg;scal
 @media (max-width:640px){.win{padding:18px 8px}.win.idle .qf-panel{width:100%}.qf-rail{display:none}.win .qf-search input{font-size:20px}.win .qf-r{display:none}}
 @media (prefers-reduced-motion:reduce){.qf-panel,.qf-c,.win .qf-list{transition:none}}
 </style>
-<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="portfolio.css?v=motion-1">
 </head>
 <body>
 
@@ -851,25 +851,20 @@ html.nb-anim .scatter .qc[data-a].is-in{opacity:1;translate:0 0;rotate:0deg;scal
   <svg class="badge badge-r" viewBox="0 0 150 150" aria-hidden="true"><text><textPath href="#circ">ગુજરાતી · हिन्दी · मराठी · বাংলা · தமிழ் · </textPath></text></svg>
 
   <div class="wrap">
-    <p class="edition">Harshvardhan Rathod / Windows apps</p>
-    <h1>DEVELOPER</h1>
-    <div class="workbench">
-      <div>
-        <p class="signature">Harshvardhan Rathod</p>
-        <p class="lede">I build free typing tools for five Indian languages, and Windows apps that save time every day.</p>
-    <div class="actions">
-      <a class="cta" href="#typing">See my typing tools</a>
-      <a class="ghost" href="#apps">Explore my apps</a>
-    </div>
-    <div class="small-note">Available for Windows · Microsoft Store</div>
-      </div>
-    <div class="names" aria-label="Try a greeting in five languages">
+    <div class="eyebrow in" style="color:#FFC93D">Fast - Accurate - Comfortable.</div>
+    <h1 class="in d1"><span>Type in English,</span><em id="heroEm">get it in your own language.</em></h1>
+    <p class="lede in d2">I build free typing tools for five Indian languages, and Windows tools that save time every day.</p>
+    <div class="names in d3" aria-label="My name in the five languages my tools type">
       <div class="name-rot"><span class="nm" id="nmText" lang="gu">આપનું હૃદયપૂર્વક સ્વાગત છે</span></div>
       <div class="name-tabs" id="nameTabs">
         <button type="button" class="on" data-i="0" aria-label="Gujarati">ગુ</button><button type="button" data-i="1" aria-label="Hindi">हि</button><button type="button" data-i="2" aria-label="Marathi">म</button><button type="button" data-i="3" aria-label="Bengali">বা</button><button type="button" data-i="4" aria-label="Tamil">த</button>
       </div>
     </div>
+    <div class="actions in d4">
+      <a class="cta" href="#typing">See my typing tools</a>
+      <a class="ghost" href="#apps">Explore my apps</a>
     </div>
+    <div class="small-note in d4">Available for Windows · Microsoft Store</div>
   </div>
 
   <div class="ribbon" aria-hidden="true">
@@ -1265,6 +1260,10 @@ html.nb-anim .scatter .qc[data-a].is-in{opacity:1;translate:0 0;rotate:0deg;scal
   /* cursor glow */
   var glow=document.getElementById("glow");
   if(!reduce && matchMedia("(pointer:fine)").matches) addEventListener("mousemove",function(e){ glow.style.opacity=1; glow.style.left=e.clientX+"px"; glow.style.top=e.clientY+"px"; });
+
+  /* sparkles on the italic line */
+  var em=document.getElementById("heroEm");
+  if(!reduce) setInterval(function(){ var sp=document.createElement("span"); sp.className="spark"; sp.style.left=(10+Math.random()*80)+"%"; sp.style.top=(15+Math.random()*65)+"%"; em.appendChild(sp); setTimeout(function(){ sp.remove(); },1700); },450);
 
   /* per-app glow in story */
   var appGlow=["rgba(255,61,129,.28)","rgba(255,201,61,.24)","rgba(176,77,255,.30)","rgba(61,220,255,.24)"];
