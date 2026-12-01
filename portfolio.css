@@ -31,3 +31,23 @@
   40% { clip-path: inset(0 0 75% 0); }
   to { clip-path: inset(-30% -20%); }
 }
+
+html.self-building { scroll-behavior:auto; }
+.self-building .build-pending { visibility:hidden !important; }
+.self-building .build-active { mask:var(--build-mask); -webkit-mask:var(--build-mask); }
+.self-building .hero .in { animation:none; }
+.self-building [data-a] { opacity:1 !important; translate:none !important; scale:1 !important; filter:none !important; }
+.build-pointer {
+  position:fixed; inset:0 auto auto 0; width:19px; height:25px; z-index:9999;
+  pointer-events:none; filter:drop-shadow(0 1px 2px #111);
+}
+.build-pointer::before,.build-pointer::after {
+  content:""; position:absolute; inset:0; background:white;
+  clip-path:polygon(0 0,100% 64%,58% 65%,82% 98%,62% 100%,42% 70%,12% 97%);
+}
+.build-pointer::after { inset:3px; background:var(--pink); }
+.build-skip {
+  position:fixed; bottom:1rem; right:1rem; z-index:9998; border-radius:1rem;
+  padding:.55rem .9rem; font:inherit; color:var(--tx); background:var(--bg);
+  border:1px solid var(--line); cursor:pointer;
+}
