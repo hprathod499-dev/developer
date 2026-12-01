@@ -15,17 +15,14 @@
     .filter(el => el.getClientRects().length && el.getBoundingClientRect().height);
   if (!parts.length) return;
 
-  const lanes = Array.from({length:4}, (_, i) => {
-    const cursor = document.createElement('div');
-    cursor.className = 'build-pointer';
-    cursor.setAttribute('aria-hidden', 'true');
-    const outline = document.createElement('canvas');
-    outline.className = 'build-outline';
-    outline.setAttribute('aria-hidden', 'true');
-    const pen = outline.getContext('2d');
-    cursor.style.transform = 'translate('+innerWidth*(i+1)/5+'px,70px)';
-    return {cursor, outline, pen};
-  });
+  const cursor = document.createElement('div');
+  cursor.className = 'build-pointer';
+  cursor.setAttribute('aria-hidden', 'true');
+  const outline = document.createElement('canvas');
+  outline.className = 'build-outline';
+  outline.setAttribute('aria-hidden', 'true');
+  const pen = outline.getContext('2d');
+  cursor.style.transform = 'translate('+innerWidth*.5+'px,70px)';
   const skip = document.createElement('button');
   skip.type = 'button';
   skip.className = 'build-skip';
@@ -41,7 +38,8 @@
       el.classList.remove('build-pending','build-active');
       el.style.removeProperty('--build-mask');
     });
-    lanes.forEach(({outline,cursor}) => { outline.remove(); cursor.remove(); });
+    outline.remove();
+    cursor.remove();
     skip.remove();
   }
   const on = (target, event, fn) => target.addEventListener(event, fn,
@@ -60,10 +58,10 @@
       await frame();
     }
   }
-  function point(cursor,x,y) {
+  function point(x,y) {
     cursor.style.transform = 'translate(' + x + 'px,' + y + 'px)';
   }
-  async function tracePanel(rect, el, {cursor,outline,pen}) {
+  async function tracePanel(rect, el) {
     const density = Math.min(devicePixelRatio || 1, 2);
     const width = rect.width + 8;
     const height = rect.height + 8;
@@ -78,7 +76,7 @@
     pen.lineWidth = 1.5;
     const w = rect.width, h = rect.height;
     const corners = [[0,0],[w,0],[w,h],[0,h],[0,0]];
-    await animate(270,t => {
+    await animate(138,t => {
       pen.clearRect(0,0,width,height);
       pen.beginPath();
       pen.moveTo(4,4);
@@ -90,7 +88,7 @@
         const px = x+(endX-x)*f, py = y+(endY-y)*f;
         pen.lineTo(px+4,py+4);
         if (left <= length || i === 4) {
-          point(cursor,rect.left+px,rect.top+py);
+          point(rect.left+px,rect.top+py);
           break;
         }
         left -= length;
@@ -100,8 +98,7 @@
     outline.style.opacity = '0';
   }
   const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter() : null;
-  async function build(el, lane) {
-    const {cursor,pen} = lane;
+  async function build(el) {
     const rect = el.getBoundingClientRect();
     const walker = document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
     const range = document.createRange();
@@ -126,25 +123,24 @@
     const startX = !framed && first ? first.left : rect.left;
     const startY = framed ? rect.top : first ? (first.top+first.bottom)/2 : rect.top+rect.height/2;
     const travel = Math.hypot(startX-origin.left,startY-origin.top);
-    await animate(Math.min(210,90+travel*.12),t => {
+    await animate(Math.min(125,45+travel*.08),t => {
       const ease = t*t*(3-2*t);
       const arc = Math.sin(Math.PI*t)*Math.min(38,travel*.1);
-      point(cursor,origin.left+(startX-origin.left)*ease,origin.top+(startY-origin.top)*ease-arc);
+      point(origin.left+(startX-origin.left)*ease,origin.top+(startY-origin.top)*ease-arc);
     });
     if (running && framed) {
-      await tracePanel(rect,el,lane);
+      await tracePanel(rect,el);
       const x = first ? first.left : rect.left;
       const y = first ? (first.top+first.bottom)/2 : rect.top+rect.height/2;
-      await animate(100,t => {
+      await animate(60,t => {
         const eased = t*t*(3-2*t);
-        point(cursor,rect.left+(x-rect.left)*eased,rect.top+(y-rect.top)*eased);
+        point(rect.left+(x-rect.left)*eased,rect.top+(y-rect.top)*eased);
       });
     }
     if (!running) return;
     el.classList.add('build-active');
     el.classList.remove('build-pending');
-    cursor.classList.toggle('is-typing',stops.length > 0);
-    await animate(Math.max(160,Math.min(900,stops.length*8)), t => {
+    await animate(Math.max(75,Math.min(470,stops.length*3.4)), t => {
       const progress = t*stops.length;
       const r = stops[Math.min(stops.length-1,Math.floor(progress))];
       const fraction = t === 1 ? 1 : progress-Math.floor(progress);
@@ -155,10 +151,8 @@
       el.style.setProperty('--build-mask',
         'linear-gradient(#000 0 0) 0 0 / 100% '+above+'px no-repeat,'+
         'linear-gradient(#000 0 0) 0 '+above+'px / '+x+'px '+Math.max(0,bottom-above)+'px no-repeat');
-      if (r) cursor.style.setProperty('--caret-height',Math.max(12,Math.min(70,bottom-above))+'px');
-      point(cursor,rect.left+x,rect.top+(above+bottom)/2);
+      point(rect.left+x,rect.top+(above+bottom)/2);
     });
-    cursor.classList.remove('is-typing');
     el.classList.remove('build-active');
     el.style.removeProperty('--build-mask');
   }
@@ -166,37 +160,23 @@
     try {
       root.classList.add('self-building');
       parts.forEach(el => el.classList.add('build-pending'));
-      document.body.append(skip);
-      lanes.forEach(({outline,cursor}) => document.body.append(outline,cursor));
-      for (let i=0; running && i<parts.length;) {
-        const first = parts[i++];
-        const group = [first];
-        const section = first.closest('nav,header,section');
-        let {top,bottom} = first.getBoundingClientRect();
-        // Share one scroll position across all cursors. Stack fewer tasks on short screens.
-        while (i<parts.length && group.length<lanes.length && parts[i].closest('nav,header,section')===section) {
-          const box = parts[i].getBoundingClientRect();
-          const low = Math.max(bottom,box.bottom);
-          const high = Math.min(top,box.top);
-          if (low-high > innerHeight*.67) break;
-          top = high;
-          bottom = low;
-          group.push(parts[i++]);
-        }
-        lanes.forEach(({cursor},j) => { cursor.hidden = j>=group.length; });
-        if (!first.closest('nav') && (top<65 || bottom>innerHeight*.88)) {
+      document.body.append(outline,cursor,skip);
+      for (const el of parts) {
+        if (!running) break;
+        const {top,bottom} = el.getBoundingClientRect();
+        if (!el.closest('.nav') && bottom>innerHeight*.90) {
           const start = scrollY;
           const target = Math.max(start,Math.min(start+top-innerHeight*.18,
             document.documentElement.scrollHeight-innerHeight));
           const distance = target-start;
           if (distance>1) {
-            const duration = Math.min(840,Math.max(240,distance*.68));
+            const duration = Math.min(680,Math.max(195,distance*.55));
             await animate(duration,t => window.scrollTo({
               top:start+distance*t*t*(3-2*t), behavior:'instant'
             }));
           }
         }
-        if (running) await Promise.all(group.map((el,j) => build(el,lanes[j])));
+        if (running) await build(el);
       }
     } finally { finish(); }
   }

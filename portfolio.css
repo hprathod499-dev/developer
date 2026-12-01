@@ -38,14 +38,10 @@ html.self-building { scroll-behavior:auto; }
 .self-building .hero .in { animation:none; }
 .self-building [data-a] { opacity:1 !important; translate:none !important; scale:1 !important; filter:none !important; }
 .build-pointer {
-  position:fixed; inset:0 auto auto 0; width:19px; height:25px; z-index:9999;
-  pointer-events:none; filter:drop-shadow(0 1px 2px #111);
+  position:fixed; inset:0 auto auto 0; width:17px; height:23px; z-index:9999;
+  pointer-events:none; will-change:transform; filter:drop-shadow(0 1px 1px #0007);
+  background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 23'%3E%3Cpath d='M1 1.3v18l4.4-4.4 3.1 7 3-1.3-3.1-6.9h7.1Z' fill='%23151515' stroke='white' stroke-width='1.35' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
-.build-pointer::before,.build-pointer::after {
-  content:""; position:absolute; inset:0; background:white;
-  clip-path:polygon(0 0,100% 64%,58% 65%,82% 98%,62% 100%,42% 70%,12% 97%);
-}
-.build-pointer::after { inset:3px; background:var(--pink); }
 .build-skip {
   position:fixed; bottom:1rem; right:1rem; z-index:9998; border-radius:1rem;
   padding:.55rem .9rem; font:inherit; color:var(--tx); background:var(--bg);
@@ -55,15 +51,7 @@ html.self-building { scroll-behavior:auto; }
   position:fixed; z-index:9997; pointer-events:none; opacity:0;
   transition:opacity .18s ease-out;
 }
-.build-pointer.is-typing::before {
-  inset:auto; left:0; top:0; width:2px; height:var(--caret-height,1em);
-  transform:translateY(-50%); clip-path:none; background:var(--pink);
-  box-shadow:0 0 6px var(--pink);
-}
-.build-pointer.is-typing::after { display:none; }
-
 html.self-building { overflow-anchor:none; }
-.build-pointer { will-change:transform; }
 .self-building .scatter .qc[data-a],
 .self-building .scatter .qc {
   transition:none !important;
