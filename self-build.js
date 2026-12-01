@@ -15,13 +15,17 @@
     .filter(el => el.getClientRects().length && el.getBoundingClientRect().height);
   if (!parts.length) return;
 
-  const cursor = document.createElement('div');
-  cursor.className = 'build-pointer';
-  cursor.setAttribute('aria-hidden', 'true');
-  const outline = document.createElement('canvas');
-  outline.className = 'build-outline';
-  outline.setAttribute('aria-hidden', 'true');
-  const pen = outline.getContext('2d');
+  const lanes = Array.from({length:4}, (_, i) => {
+    const cursor = document.createElement('div');
+    cursor.className = 'build-pointer';
+    cursor.setAttribute('aria-hidden', 'true');
+    const outline = document.createElement('canvas');
+    outline.className = 'build-outline';
+    outline.setAttribute('aria-hidden', 'true');
+    const pen = outline.getContext('2d');
+    cursor.style.transform = 'translate('+innerWidth*(i+1)/5+'px,70px)';
+    return {cursor, outline, pen};
+  });
   const skip = document.createElement('button');
   skip.type = 'button';
   skip.className = 'build-skip';
@@ -37,8 +41,7 @@
       el.classList.remove('build-pending','build-active');
       el.style.removeProperty('--build-mask');
     });
-    outline.remove();
-    cursor.remove();
+    lanes.forEach(({outline,cursor}) => { outline.remove(); cursor.remove(); });
     skip.remove();
   }
   const on = (target, event, fn) => target.addEventListener(event, fn,
@@ -57,10 +60,10 @@
       await frame();
     }
   }
-  function point(x,y) {
+  function point(cursor,x,y) {
     cursor.style.transform = 'translate(' + x + 'px,' + y + 'px)';
   }
-  async function tracePanel(rect, el) {
+  async function tracePanel(rect, el, {cursor,outline,pen}) {
     const density = Math.min(devicePixelRatio || 1, 2);
     const width = rect.width + 8;
     const height = rect.height + 8;
@@ -75,7 +78,7 @@
     pen.lineWidth = 1.5;
     const w = rect.width, h = rect.height;
     const corners = [[0,0],[w,0],[w,h],[0,h],[0,0]];
-    await animate(410,t => {
+    await animate(270,t => {
       pen.clearRect(0,0,width,height);
       pen.beginPath();
       pen.moveTo(4,4);
@@ -87,7 +90,7 @@
         const px = x+(endX-x)*f, py = y+(endY-y)*f;
         pen.lineTo(px+4,py+4);
         if (left <= length || i === 4) {
-          point(rect.left+px,rect.top+py);
+          point(cursor,rect.left+px,rect.top+py);
           break;
         }
         left -= length;
@@ -96,16 +99,8 @@
     });
     outline.style.opacity = '0';
   }
-  async function build(el) {
-    const box = el.getBoundingClientRect();
-    const y = scrollY;
-    const low = Math.min(innerHeight * .85,innerHeight - 32);
-    const needsScroll = !el.closest('.nav') && (box.bottom > low || box.top < 65);
-    const top = Math.min(Math.max(0,document.documentElement.scrollHeight-innerHeight),
-      Math.max(0,y+box.top-innerHeight*.22));
-    if (needsScroll) await animate(350,t => window.scrollTo(0,y+(top-y)*(1-(1-t)**3)));
-    if (!running) return;
-
+  async function build(el, lane) {
+    const {cursor,pen} = lane;
     const rect = el.getBoundingClientRect();
     const walker = document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
     const range = document.createRange();
@@ -127,19 +122,19 @@
     }
     const origin = cursor.getBoundingClientRect();
     const travel = Math.hypot(rect.left-origin.left, rect.top-origin.top);
-    await animate(Math.min(330,140+travel*.18),t => {
+    await animate(Math.min(210,90+travel*.12),t => {
       const ease = t*t*(3-2*t);
       const arc = Math.sin(Math.PI*t)*Math.min(38,travel*.1);
-      point(origin.left+(rect.left-origin.left)*ease,origin.top+(rect.top-origin.top)*ease-arc);
+      point(cursor,origin.left+(rect.left-origin.left)*ease,origin.top+(rect.top-origin.top)*ease-arc);
     });
     if (running && pen && el.matches('.hero .names,.card,.lang,#qfDesk,.fc,.qc,.fact,#contact .mail')) {
-      await tracePanel(rect,el);
+      await tracePanel(rect,el,lane);
     }
     if (!running) return;
     el.classList.add('build-active');
     el.classList.remove('build-pending');
     cursor.classList.toggle('is-typing',stops.length > 0);
-    await animate(Math.max(240,Math.min(1450,stops.length*13)), t => {
+    await animate(Math.max(160,Math.min(900,stops.length*8)), t => {
       const r = stops[Math.floor(t*(stops.length-1))];
       const clamp = (v,max) => Math.max(0,Math.min(max,v));
       const x = r ? clamp(r.right-rect.left,rect.width) : t*rect.width;
@@ -149,7 +144,7 @@
         'linear-gradient(#000 0 0) 0 0 / 100% '+above+'px no-repeat,'+
         'linear-gradient(#000 0 0) 0 '+above+'px / '+x+'px '+Math.max(0,bottom-above)+'px no-repeat');
       if (r) cursor.style.setProperty('--caret-height',Math.max(12,Math.min(70,bottom-above))+'px');
-      point(rect.left+x,rect.top+(above+bottom)/2);
+      point(cursor,rect.left+x,rect.top+(above+bottom)/2);
     });
     cursor.classList.remove('is-typing');
     el.classList.remove('build-active');
@@ -159,11 +154,31 @@
     try {
       root.classList.add('self-building');
       parts.forEach(el => el.classList.add('build-pending'));
-      document.body.append(outline,cursor,skip);
-      point(innerWidth*.5,70);
-      for (const el of parts) {
-        if (!running) break;
-        await build(el);
+      document.body.append(skip);
+      lanes.forEach(({outline,cursor}) => document.body.append(outline,cursor));
+      for (let i=0; running && i<parts.length;) {
+        const first = parts[i++];
+        const group = [first];
+        const section = first.closest('nav,header,section');
+        let {top,bottom} = first.getBoundingClientRect();
+        // Share one scroll position across all cursors. Stack fewer tasks on short screens.
+        while (i<parts.length && group.length<lanes.length && parts[i].closest('nav,header,section')===section) {
+          const box = parts[i].getBoundingClientRect();
+          const low = Math.max(bottom,box.bottom);
+          const high = Math.min(top,box.top);
+          if (low-high > innerHeight*.67) break;
+          top = high;
+          bottom = low;
+          group.push(parts[i++]);
+        }
+        lanes.forEach(({cursor},j) => { cursor.hidden = j>=group.length; });
+        if (!first.closest('nav') && (top<65 || bottom>innerHeight*.88)) {
+          const start = scrollY;
+          const target = Math.max(0,Math.min(start+top-innerHeight*.18,
+            document.documentElement.scrollHeight-innerHeight));
+          await animate(220,t => window.scrollTo(0,start+(target-start)*(1-(1-t)**3)));
+        }
+        if (running) await Promise.all(group.map((el,j) => build(el,lanes[j])));
       }
     } finally { finish(); }
   }
