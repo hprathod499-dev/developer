@@ -61,3 +61,14 @@ html.self-building { scroll-behavior:auto; }
   box-shadow:0 0 6px var(--pink);
 }
 .build-pointer.is-typing::after { display:none; }
+
+html.self-building { overflow-anchor:none; }
+.build-pointer { will-change:transform; }
+.self-building .scatter .qc[data-a],
+.self-building .scatter .qc {
+  transition:none !important;
+  translate:none !important;
+  rotate:none !important;
+  scale:none !important;
+}
+.self-building [data-a].is-in { animation:none !important; }

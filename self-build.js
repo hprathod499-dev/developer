@@ -99,13 +99,13 @@
     });
     outline.style.opacity = '0';
   }
+  const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter() : null;
   async function build(el, lane) {
     const {cursor,pen} = lane;
     const rect = el.getBoundingClientRect();
     const walker = document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
     const range = document.createRange();
     const stops = [];
-    const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter() : null;
     // Measure the live text once. The reveal leaves the actual characters and layout intact.
     if (!el.matches('.band,#qfDesk,.hero .names,.hero .ribbon,.nav .logo,.app-big')) {
       for (let node; (node=walker.nextNode());) {
@@ -121,23 +121,35 @@
       }
     }
     const origin = cursor.getBoundingClientRect();
-    const travel = Math.hypot(rect.left-origin.left, rect.top-origin.top);
+    const framed = pen && el.matches('.hero .names,.card,.lang,#qfDesk,.fc,.qc,.fact,#contact .mail');
+    const first = stops[0];
+    const startX = !framed && first ? first.left : rect.left;
+    const startY = framed ? rect.top : first ? (first.top+first.bottom)/2 : rect.top+rect.height/2;
+    const travel = Math.hypot(startX-origin.left,startY-origin.top);
     await animate(Math.min(210,90+travel*.12),t => {
       const ease = t*t*(3-2*t);
       const arc = Math.sin(Math.PI*t)*Math.min(38,travel*.1);
-      point(cursor,origin.left+(rect.left-origin.left)*ease,origin.top+(rect.top-origin.top)*ease-arc);
+      point(cursor,origin.left+(startX-origin.left)*ease,origin.top+(startY-origin.top)*ease-arc);
     });
-    if (running && pen && el.matches('.hero .names,.card,.lang,#qfDesk,.fc,.qc,.fact,#contact .mail')) {
+    if (running && framed) {
       await tracePanel(rect,el,lane);
+      const x = first ? first.left : rect.left;
+      const y = first ? (first.top+first.bottom)/2 : rect.top+rect.height/2;
+      await animate(100,t => {
+        const eased = t*t*(3-2*t);
+        point(cursor,rect.left+(x-rect.left)*eased,rect.top+(y-rect.top)*eased);
+      });
     }
     if (!running) return;
     el.classList.add('build-active');
     el.classList.remove('build-pending');
     cursor.classList.toggle('is-typing',stops.length > 0);
     await animate(Math.max(160,Math.min(900,stops.length*8)), t => {
-      const r = stops[Math.floor(t*(stops.length-1))];
+      const progress = t*stops.length;
+      const r = stops[Math.min(stops.length-1,Math.floor(progress))];
+      const fraction = t === 1 ? 1 : progress-Math.floor(progress);
       const clamp = (v,max) => Math.max(0,Math.min(max,v));
-      const x = r ? clamp(r.right-rect.left,rect.width) : t*rect.width;
+      const x = r ? clamp(r.left+r.width*fraction-rect.left,rect.width) : t*rect.width;
       const above = r ? clamp(r.top-rect.top,rect.height) : 0;
       const bottom = r ? clamp(r.bottom-rect.top,rect.height) : rect.height;
       el.style.setProperty('--build-mask',
@@ -174,9 +186,15 @@
         lanes.forEach(({cursor},j) => { cursor.hidden = j>=group.length; });
         if (!first.closest('nav') && (top<65 || bottom>innerHeight*.88)) {
           const start = scrollY;
-          const target = Math.max(0,Math.min(start+top-innerHeight*.18,
+          const target = Math.max(start,Math.min(start+top-innerHeight*.18,
             document.documentElement.scrollHeight-innerHeight));
-          await animate(220,t => window.scrollTo(0,start+(target-start)*(1-(1-t)**3)));
+          const distance = target-start;
+          if (distance>1) {
+            const duration = Math.min(840,Math.max(240,distance*.68));
+            await animate(duration,t => window.scrollTo({
+              top:start+distance*t*t*(3-2*t), behavior:'instant'
+            }));
+          }
         }
         if (running) await Promise.all(group.map((el,j) => build(el,lanes[j])));
       }
