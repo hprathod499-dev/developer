@@ -834,24 +834,27 @@ html.nb-anim .scatter .qc[data-a].is-in{opacity:1;translate:0 0;rotate:0deg;scal
 <link rel="stylesheet" href="portfolio.css?v=motion-6">
 <style>
 #gu-get{font:inherit;cursor:pointer}
-#gu-download{margin:auto;width:min(440px,calc(100% - 32px));padding:26px;border:1px solid #48415e;border-radius:22px;background:#19172b;color:#faf7ff;font-family:var(--sans);box-shadow:0 22px 90px #08071480}
-#gu-download::backdrop{background:#080714bf}
-#gu-download h2{font-size:1.5rem;margin:0 32px 16px 0}
-#gu-download .gu-option{display:block;width:100%;font:inherit;text-align:left;color:inherit;background:#252139;border:1px solid #49435b;padding:12px 16px;margin-top:10px;border-radius:12px;cursor:pointer;text-decoration:none}
-#gu-download .gu-option:hover{border-color:#ffbc68}
-#gu-download small{display:block;color:#d2cbde}
-#gu-close{position:absolute;top:12px;right:12px;border:0;background:transparent;color:inherit;font-size:24px;cursor:pointer;padding:0 8px}
-#gu-download{background:#1d1d20;border-color:#38383d;max-height:90vh;overflow:auto}
-#gu-download .gu-option{display:flex;align-items:center;gap:14px;background:transparent;border-color:#414145}
-#gu-download .gu-option svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6}
-#gu-download .gu-end{margin-left:auto}
-#gu-legacy{margin-top:10px;border:1px solid #414145;border-radius:12px;overflow:hidden}
-#gu-download #gu-legacy .gu-option{margin:0;border:0;border-radius:0}
-#gu-download #gu-legacy .gu-version{border-top:1px solid #414145;padding-left:22px}
+#gu-download{width:min(440px,calc(100% - 24px));max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:clamp(16px,4vw,26px);border:1px solid transparent;border-radius:22px;color:var(--tx);background:linear-gradient(145deg,#201b3c,var(--bg2) 75%) padding-box,var(--grad) border-box;font-family:var(--sans);box-shadow:0 22px 80px #040512a6}
+#gu-download::backdrop{background:#08091bc9}
+#gu-download h2{font:750 clamp(20px,4vw,27px)/1.18 var(--disp);margin:0 36px 20px 0}
+#gu-close{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:26px;cursor:pointer}
+#gu-download .gu-option{display:flex;align-items:center;gap:12px;padding:13px 15px;color:var(--tx);font:inherit;text-decoration:none;cursor:pointer}
+#gu-download>.gu-option,#gu-legacy{border:1px solid var(--line);border-radius:14px;background:#ffffff08}
+#gu-legacy{margin-top:10px;overflow:hidden}
+#gu-legacy[open]{border-color:#ae81ef70}
+#gu-legacy[open] summary{background:#b04dff12}
+#gu-download svg{width:21px;height:21px;flex:none;fill:none;stroke:#ffc96b;stroke-width:1.7}
+#gu-download strong{font:700 1.03rem/1.25 var(--sans)}
+#gu-download small{display:block;margin-top:2px;color:var(--mut);font-size:.83rem}
+#gu-download .gu-end{margin-left:auto;color:#ffbf59;font-weight:700}
+#gu-legacy summary{list-style:none}
 #gu-legacy summary::-webkit-details-marker{display:none}
 #gu-legacy[open] summary .gu-end{transform:rotate(180deg)}
-#gu-download .gu-option:hover{background:#302d38}
-.gu-note{font-size:.82rem;color:#c2bdc8;margin:14px 0 0}
+#gu-download .gu-version{border-top:1px solid var(--line);padding:10px 16px 10px 22px;min-height:48px}
+#gu-download .gu-version svg{width:17px;color:var(--mut);stroke:currentColor}
+#gu-download .gu-option:hover,#gu-close:hover{background:#b47aff1c}
+#gu-download :focus-visible{outline:2px solid #ffc93d;outline-offset:-3px}
+.gu-note{margin:14px 0 0;font-size:.8rem;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -1493,10 +1496,10 @@ html.nb-anim .scatter .qc[data-a].is-in{opacity:1;translate:0 0;rotate:0deg;scal
 <h2 id="gu-title">Get Gujarati Typing Tool</h2>
 <a class="gu-option" href="https://apps.microsoft.com/detail/9pftflhhv8p0?hl=en-GB&amp;gl=IN"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 11</strong><small>Open Microsoft Store</small></span><span class="gu-end" aria-hidden="true">↗</span></a>
 <details id="gu-legacy"><summary class="gu-option"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 10 &amp; Earlier</strong><small>Select your Windows version</small></span><span class="gu-end" aria-hidden="true">⌄</span></summary>
-<a class="gu-option gu-version" href="downloads/Gujaratitypingtool-1.1.54.exe" download="Gujaratitypingtool 1.1.54.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 10</strong><small>Download installer</small></span><span class="gu-end" aria-hidden="true">↓</span></a>
-<a class="gu-option gu-version" href="downloads/Gujaratitypingtool-1.1.54.exe" download="Gujaratitypingtool 1.1.54.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 8.1</strong><small>Download installer</small></span><span class="gu-end" aria-hidden="true">↓</span></a>
-<a class="gu-option gu-version" href="downloads/Gujaratitypingtool-1.1.54.exe" download="Gujaratitypingtool 1.1.54.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 8</strong><small>Download installer</small></span><span class="gu-end" aria-hidden="true">↓</span></a>
-<a class="gu-option gu-version" href="downloads/Gujaratitypingtool-1.1.54.exe" download="Gujaratitypingtool 1.1.54.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 7</strong><small>Download installer</small></span><span class="gu-end" aria-hidden="true">↓</span></a>
+<a class="gu-option gu-version" href="downloads/Gujaratitypingtool-1.1.53.exe" download="Gujaratitypingtool 1.1.53.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 10</strong><small>Download installer</small></span><span class="gu-end" aria-hidden="true">↓</span></a>
+<a class="gu-option gu-version" href="downloads/Gujaratitypingtool-1.1.53.exe" download="Gujaratitypingtool 1.1.53.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 8.1</strong><small>Download installer</small></span><span class="gu-end" aria-hidden="true">↓</span></a>
+<a class="gu-option gu-version" href="downloads/Gujaratitypingtool-1.1.53.exe" download="Gujaratitypingtool 1.1.53.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 8</strong><small>Download installer</small></span><span class="gu-end" aria-hidden="true">↓</span></a>
+<a class="gu-option gu-version" href="downloads/Gujaratitypingtool-1.1.53.exe" download="Gujaratitypingtool 1.1.53.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 7</strong><small>Download installer</small></span><span class="gu-end" aria-hidden="true">↓</span></a>
 </details>
 <p class="gu-note">Setup turns off Windows text suggestions for your physical keyboard.</p>
 </dialog>
