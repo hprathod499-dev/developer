@@ -1498,6 +1498,11 @@ html.nb-anim .scatter .qc[data-a].is-in{opacity:1;translate:0 0;rotate:0deg;scal
     get('gu-options').hidden = active;
     get('gu-confirm').hidden = !active;
   }
+  if (new URLSearchParams(location.search).get('download') === 'gujarati') {
+    confirmDownload(true);
+    dialog.showModal();
+    get('gu-file').focus();
+  }
   get('gu-get').onclick = () => { confirmDownload(false); dialog.showModal(); };
   get('gu-win10').onclick = () => { confirmDownload(true); get('gu-file').focus(); };
   get('gu-back').onclick = () => { confirmDownload(false); get('gu-win10').focus(); };
