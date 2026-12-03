@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Harshvardhan Rathod">
 <meta property="og:title" content="Harshvardhan Rathod — typing tools and apps">
-<meta property="og:description" content="Free typing tools for five Indian languages, and handy tools for Windows.">
+<meta property="og:description" content="Free typing tools for six Indian languages, and handy tools for Windows.">
 <meta property="og:url" content="https://developer.nokribook.in/">
 <meta property="og:image" content="https://developer.nokribook.in/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Harshvardhan Rathod — Type in English, get it in your own language.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Harshvardhan Rathod — typing tools and apps">
-<meta name="twitter:description" content="Free typing tools for five Indian languages, and handy tools for Windows.">
+<meta name="twitter:description" content="Free typing tools for six Indian languages, and handy tools for Windows.">
 <meta name="twitter:image" content="https://developer.nokribook.in/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Harshvardhan Rathod","url":"https://developer.nokribook.in/","jobTitle":"App developer","sameAs":["https://apps.microsoft.com/search/publisher?name=Harshvardhan+Pankajbhai+Rathod"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,6 +31,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+Gujarati:wght@500;700&display=swap" rel="stylesheet">
 <!-- Hindi, Marathi, Bengali and Tamil appear only in a few words here, so only those letters are downloaded -->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Sans+Bengali:wght@500;700&family=Noto+Sans+Tamil:wght@500;700&display=swap&text=%E0%A4%80%E0%A4%82%E0%A4%85%E0%A4%86%E0%A4%87%E0%A4%95%E0%A4%9D%E0%A4%9F%E0%A4%A0%E0%A4%A1%E0%A4%A4%E0%A4%A6%E0%A4%A7%E0%A4%A8%E0%A4%AA%E0%A4%AE%E0%A4%AF%E0%A4%B0%E0%A4%B5%E0%A4%B7%E0%A4%B8%E0%A4%B9%E0%A4%BC%E0%A4%BE%E0%A4%BF%E0%A5%80%E0%A5%87%E0%A5%88%E0%A5%8B%E0%A5%8C%E0%A5%8D%E0%A5%90%E0%A6%82%E0%A6%86%E0%A6%87%E0%A6%95%E0%A6%9B%E0%A6%9F%E0%A6%A0%E0%A6%A1%E0%A6%A7%E0%A6%A8%E0%A6%AA%E0%A6%AC%E0%A6%AD%E0%A6%AE%E0%A6%B0%E0%A6%B2%E0%A6%B7%E0%A6%B9%E0%A6%BC%E0%A6%BE%E0%A6%BF%E0%A7%8B%E0%A7%8D%E0%AE%8E%E0%AE%95%E0%AE%9F%E0%AE%A3%E0%AE%A4%E0%AE%A9%E0%AE%AA%E0%AE%AE%E0%AE%AF%E0%AE%B0%E0%AE%B4%E0%AE%B5%E0%AE%B7%E0%AE%B9%E0%AE%BE%E0%AE%BF%E0%AF%86%E0%AF%8B%E0%AF%8D%E2%80%8C%E2%80%8D%20%E0%A5%82%E0%A4%AC%E0%A4%97%E0%A4%9C%E0%A5%81%E0%A4%9A%E0%A5%86%E0%A4%B2%2C." rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@500;700&display=swap&text=%E0%B0%A4%E0%B1%86" rel="stylesheet">
 <style>
 /* Layout idea: a calm cream page that turns into rounded dark and green "chapters"; words in five scripts flow along a curve; apps told as a pinned scroll story. */
 :root{
@@ -832,7 +833,7 @@ html.nb-anim .scatter .qc[data-a].is-in{opacity:1;translate:0 0;rotate:0deg;scal
 @media (prefers-reduced-motion:reduce){.qf-panel,.qf-c,.win .qf-list{transition:none}}
 </style>
 <style>
-#gu-get{font:inherit;cursor:pointer}
+.get-tool{font:inherit;cursor:pointer}
 #gu-download{width:min(440px,calc(100% - 24px));max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:clamp(16px,4vw,26px);border:1px solid transparent;border-radius:22px;color:var(--tx);background:linear-gradient(145deg,#201b3c,var(--bg2) 75%) padding-box,var(--grad) border-box;font-family:var(--sans);box-shadow:0 22px 80px #040512a6}
 #gu-download::backdrop{background:#08091bc9}
 #gu-download h2{font:750 clamp(20px,4vw,27px)/1.18 var(--disp);margin:0 36px 20px 0}
@@ -876,7 +877,7 @@ html.nb-anim .scatter .qc[data-a].is-in{opacity:1;translate:0 0;rotate:0deg;scal
   <div class="wrap">
     <div class="eyebrow in" style="color:#FFC93D">Fast - Accurate - Comfortable.</div>
     <h1 class="in d1"><span>Type in English,</span><em id="heroEm">get it in your own language.</em></h1>
-    <p class="lede in d2">I build free typing tools for five Indian languages, and Windows tools that save time every day.</p>
+    <p class="lede in d2">I build free typing tools for six Indian languages, and Windows tools that save time every day.</p>
     <div class="names in d3" aria-label="My name in the five languages my tools type">
       <div class="name-rot"><span class="nm" id="nmText" lang="gu">આપનું હૃદયપૂર્વક સ્વાગત છે</span></div>
       <div class="name-tabs" id="nameTabs">
@@ -939,11 +940,12 @@ html.nb-anim .scatter .qc[data-a].is-in{opacity:1;translate:0 0;rotate:0deg;scal
 
 
     <div class="store rv">
-      <button type="button" class="lang" id="gu-get" aria-haspopup="dialog" aria-controls="gu-download"><span class="sc" style="font-family:'Noto Sans Gujarati'">ગુ</span><span class="ln">Gujarati</span><span class="gt">Get it ↗</span></button>
-      <a class="lang" href="https://apps.microsoft.com/detail/9p80l5hw8djf?hl=en-GB&amp;gl=IN" target="_blank" rel="noopener"><span class="sc" style="font-family:'Noto Sans Devanagari'">हि</span><span class="ln">Hindi</span><span class="gt">Get it ↗</span></a>
-      <a class="lang" href="https://apps.microsoft.com/detail/9mt357fnt0bc?hl=en-GB&amp;gl=IN" target="_blank" rel="noopener"><span class="sc" style="font-family:'Noto Sans Devanagari'">म</span><span class="ln">Marathi</span><span class="gt">Get it ↗</span></a>
-      <a class="lang" href="https://apps.microsoft.com/detail/9p099vw417xk?hl=en-GB&amp;gl=IN" target="_blank" rel="noopener"><span class="sc" style="font-family:'Noto Sans Bengali'">বা</span><span class="ln">Bengali</span><span class="gt">Get it ↗</span></a>
-      <a class="lang" href="https://apps.microsoft.com/detail/9p4r8w5v83z7?hl=en-GB&amp;gl=IN" target="_blank" rel="noopener"><span class="sc" style="font-family:'Noto Sans Tamil'">த</span><span class="ln">Tamil</span><span class="gt">Get it ↗</span></a>
+      <button type="button" class="lang get-tool" data-lang="gujarati" aria-haspopup="dialog" aria-controls="gu-download"><span class="sc" style="font-family:'Noto Sans Gujarati'">ગુ</span><span class="ln">Gujarati</span><span class="gt">Get it ↗</span></button>
+      <button type="button" class="lang get-tool" data-lang="hindi" aria-haspopup="dialog" aria-controls="gu-download"><span class="sc" style="font-family:'Noto Sans Devanagari'">हि</span><span class="ln">Hindi</span><span class="gt">Get it ↗</span></button>
+      <button type="button" class="lang get-tool" data-lang="marathi" aria-haspopup="dialog" aria-controls="gu-download"><span class="sc" style="font-family:'Noto Sans Devanagari'">म</span><span class="ln">Marathi</span><span class="gt">Get it ↗</span></button>
+      <button type="button" class="lang get-tool" data-lang="bengali" aria-haspopup="dialog" aria-controls="gu-download"><span class="sc" style="font-family:'Noto Sans Bengali'">বা</span><span class="ln">Bengali</span><span class="gt">Get it ↗</span></button>
+      <button type="button" class="lang get-tool" data-lang="tamil" aria-haspopup="dialog" aria-controls="gu-download"><span class="sc" style="font-family:'Noto Sans Tamil'">த</span><span class="ln">Tamil</span><span class="gt">Get it ↗</span></button>
+      <button type="button" class="lang get-tool" data-lang="telugu" aria-haspopup="dialog" aria-controls="gu-download"><span class="sc" style="font-family:'Noto Sans Telugu'">తె</span><span class="ln">Telugu</span><span class="gt">Get it ↗</span></button>
     </div>
 
     <div class="stats rv">
@@ -1355,8 +1357,8 @@ html.nb-anim .scatter .qc[data-a].is-in{opacity:1;translate:0 0;rotate:0deg;scal
   if(qIn){
     var GEAR="⚙︎", BOLT="⚡︎", SET="Windows Settings", TEAL="#0F7C8C", AMB="#C9871F";
     var DB=[
-      ["Notepad","Application","N","#3D8BFF","app",""],["Calculator","Application","=","#6A3FC8","app",""],["Paint","Application","P","#FF8A3D","app",""],["Photos","Application","Ph","#2B8FE0","app",""],["Snipping Tool","Application","S","#1E8E4F","app",""],["Clock","Application","C","#444B6E","app",""],
-      ["Microsoft Edge","Application","E","#1E9E8E","app","browser"],["Google Chrome","Application","G","#D9413B","app","browser"],["Microsoft Word","Application","W","#2B6BE0","app",""],["Microsoft Excel","Application","X","#1E8E4F","app",""],["PowerPoint","Application","P","#D9602B","app",""],["Spotify","Application","Sp","#1DB954","app","music"],
+      ["Notes","Application","N","#3D8BFF","app",""],["Calculator","Application","=","#6A3FC8","app",""],["Paint","Application","P","#FF8A3D","app",""],["Photos","Application","Ph","#2B8FE0","app",""],["Screen snip","Application","S","#1E8E4F","app",""],["Clock","Application","C","#444B6E","app",""],
+      ["Web browser","Application","W","#1E9E8E","app","internet edge chrome"],["Mail","Application","M","#D9413B","app","email inbox"],["Documents","Application","D","#2B6BE0","app",""],["Spreadsheets","Application","X","#1E8E4F","app",""],["Slides","Application","P","#D9602B","app",""],["Music","Application","Mu","#1DB954","app","songs player"],
       ["Resume_2026.pdf","File · Documents","PDF","#D9413B","file",""],["Meeting_Notes.docx","File · Documents","DOC","#2B6BE0","file",""],["Marksheet.pdf","File · Downloads","PDF","#D9413B","file",""],["Budget.xlsx","File · Documents","XLS","#1E8E4F","file",""],["Holiday photos","Folder · Pictures","DIR","#C99A2E","file",""],
       ["Lock PC","Lock the screen","L",AMB,"action","lock screen away"],["Sleep","Put the PC to sleep","Z",AMB,"action","suspend standby"],["Restart","Restart the PC","R",AMB,"action","reboot"],["Shut down","Turn off the PC","O",AMB,"action","power off shutdown turn off"],["Sign out","Sign out of Windows","S",AMB,"action","log off logout"],
       ["Empty Recycle Bin","Permanently delete everything in the Recycle Bin","B",AMB,"action","trash delete clean"],["Toggle dark mode","Switch apps and Windows between light and dark","D",AMB,"action","theme light dark night"],["Snip a screenshot","Capture part of the screen","✂︎",AMB,"action","screenshot snipping capture print screen"],
@@ -1385,7 +1387,7 @@ html.nb-anim .scatter .qc[data-a].is-in{opacity:1;translate:0 0;rotate:0deg;scal
       var q=raw.trim(), ql=q.toLowerCase(); items=[];
       if(cat==="clip"){ if(clip) items.push({t:clip,sub:"Clipboard · Enter to copy again",ic:"\u29C9\uFE0E",col:"#5C5FD6",kind:"clip",copy:clip,q:""}); else items.push({empty:"The clipboard has no text",hint:"Copy an answer from the search bar and it shows up here."}); return; }
       var pool=DB.filter(function(d){ return cat==="all"||(cat==="action"?(d[4]==="action"||d[4]==="setting"):d[4]===cat); });
-      if(!q){ if(cat==="all"){ items.push({sec:"Suggested"}); ["Notepad","Calculator","Task Manager","Bluetooth & devices"].forEach(function(n){ items.push(mk(DB.filter(function(x){return x[0]===n;})[0],"")); }); } else pool.slice(0,7).forEach(function(d){ items.push(mk(d,"")); }); }
+      if(!q){ if(cat==="all"){ items.push({sec:"Suggested"}); ["Notes","Calculator","Task Manager","Bluetooth & devices"].forEach(function(n){ items.push(mk(DB.filter(function(x){return x[0]===n;})[0],"")); }); } else pool.slice(0,7).forEach(function(d){ items.push(mk(d,"")); }); }
       else{
         if(cat==="all"){ var c=calc(q), cv=c===null?convert(q):null;
           if(c!==null) items.push({big:true,t:"= "+c,sub:"Calculation · Enter to copy the answer",ic:"=",col:"linear-gradient(135deg,#FF8A3D,#FF3D81)",kind:"calc",copy:c});
@@ -1490,13 +1492,13 @@ html.nb-anim .scatter .qc[data-a].is-in{opacity:1;translate:0 0;rotate:0deg;scal
 </script>
 <dialog id="gu-download" aria-labelledby="gu-title">
 <button type="button" id="gu-close" aria-label="Close">×</button>
-<h2 id="gu-title">Get Gujarati Typing Tool</h2>
-<a class="gu-option" href="https://apps.microsoft.com/detail/9pftflhhv8p0?hl=en-GB&amp;gl=IN"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 11</strong><small>Open Microsoft Store</small></span><span class="gu-end" aria-hidden="true">↗</span></a>
+<h2 id="gu-title">Get Typing Tool</h2>
+<a class="gu-option" id="gu-first" href="#"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 11</strong><small id="gu-first-sub">Open Microsoft Store</small></span><span class="gu-end" id="gu-first-end" aria-hidden="true">↗</span></a>
 <details id="gu-legacy"><summary class="gu-option"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 10 &amp; Earlier</strong><small>Select your Windows version</small></span><span class="gu-end" aria-hidden="true">⌄</span></summary>
-<a class="gu-option gu-version" href="downloads/Gujaratitypingtool-1.1.53.exe" download="Gujaratitypingtool 1.1.53.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 10</strong><small>Download installer</small></span><span class="gu-end" aria-hidden="true">↓</span></a>
-<a class="gu-option gu-version" href="downloads/Gujaratitypingtool-1.1.53.exe" download="Gujaratitypingtool 1.1.53.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 8.1</strong><small>Download installer</small></span><span class="gu-end" aria-hidden="true">↓</span></a>
-<a class="gu-option gu-version" href="downloads/Gujaratitypingtool-1.1.53.exe" download="Gujaratitypingtool 1.1.53.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 8</strong><small>Download installer</small></span><span class="gu-end" aria-hidden="true">↓</span></a>
-<a class="gu-option gu-version" href="downloads/Gujaratitypingtool-1.1.53.exe" download="Gujaratitypingtool 1.1.53.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 7</strong><small>Download installer</small></span><span class="gu-end" aria-hidden="true">↓</span></a>
+<a class="gu-option gu-version" href="#" download><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 10</strong><small>Download installer</small></span><span class="gu-end" aria-hidden="true">↓</span></a>
+<a class="gu-option gu-version" href="#" download><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 8.1</strong><small>Download installer</small></span><span class="gu-end" aria-hidden="true">↓</span></a>
+<a class="gu-option gu-version" href="#" download><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 8</strong><small>Download installer</small></span><span class="gu-end" aria-hidden="true">↓</span></a>
+<a class="gu-option gu-version" href="#" download><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span><strong>Windows 7</strong><small>Download installer</small></span><span class="gu-end" aria-hidden="true">↓</span></a>
 </details>
 <p class="gu-note">Setup turns off Windows text suggestions for your physical keyboard.</p>
 </dialog>
@@ -1504,14 +1506,38 @@ html.nb-anim .scatter .qc[data-a].is-in{opacity:1;translate:0 0;rotate:0deg;scal
 (() => {
   const get = id => document.getElementById(id);
   const dialog = get('gu-download');
-  function openPicker(expanded) {
+  // language: [name, Store id or '' when it is not on the Store, setup file version]
+  const TOOLS = {
+    gujarati: ['Gujarati', '9pftflhhv8p0', '1.1.54'],
+    hindi:    ['Hindi',    '9p80l5hw8djf', '1.5.5'],
+    marathi:  ['Marathi',  '9mt357fnt0bc', '1.0.4'],
+    bengali:  ['Bengali',  '9p099vw417xk', '1.0.5'],
+    tamil:    ['Tamil',    '9p4r8w5v83z7', '1.0.4'],
+    telugu:   ['Telugu',   '',             '1.0.3']
+  };
+  let opener = null;
+  function openPicker(lang, expanded) {
+    const t = TOOLS[lang]; if (!t) return;
+    const file = 'downloads/' + t[0] + 'typingtool-' + t[2] + '.exe', save = t[0] + 'typingtool ' + t[2] + '.exe';
+    get('gu-title').textContent = 'Get ' + t[0] + ' Typing Tool';
+    const first = get('gu-first');
+    if (t[1]) {
+      first.href = 'https://apps.microsoft.com/detail/' + t[1] + '?hl=en-GB&gl=IN'; first.removeAttribute('download');
+      first.target = '_blank'; first.rel = 'noopener';
+      get('gu-first-sub').textContent = 'Open Microsoft Store'; get('gu-first-end').textContent = '↗';
+    } else {
+      first.href = file; first.setAttribute('download', save); first.removeAttribute('target');
+      get('gu-first-sub').textContent = 'Download installer'; get('gu-first-end').textContent = '↓';
+    }
+    dialog.querySelectorAll('.gu-version').forEach(a => { a.href = file; a.setAttribute('download', save); });
     get('gu-legacy').open = expanded;
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
   }
-  if (new URLSearchParams(location.search).get('download') === 'gujarati') openPicker(true);
-  get('gu-get').onclick = () => openPicker(false);
+  document.querySelectorAll('.get-tool').forEach(b => b.onclick = () => { opener = b; openPicker(b.dataset.lang, false); });
+  const asked = (new URLSearchParams(location.search).get('download') || '').toLowerCase();
+  if (TOOLS[asked]) openPicker(asked, true);
   get('gu-close').onclick = () => dialog.close();
-  dialog.addEventListener('close', () => get('gu-get').focus());
+  dialog.addEventListener('close', () => { if (opener) opener.focus(); });
 })();
 </script>
 </body>
